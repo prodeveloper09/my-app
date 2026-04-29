@@ -1,5 +1,6 @@
 // import logo from "./logo.svg";
 import { useEffect, useState } from "react";
+// import axios from "axios";
 import "./App.css";
 
 function App() {
@@ -33,22 +34,26 @@ function App() {
 }
 function Users() {
   const [users, setUsers] = useState([]);
+
   useEffect(() => {
-    fetch("https://jsonplaceholder.typicode.com/users")
+    fetch("https://randomuser.me/api/?results=6")
       .then((res) => res.json())
-      .then((data) => setUsers(data));
+      .then((data) => setUsers(data.results));
   }, []);
 
   return (
-    <div>
-      <h3>Dynamic Users: {users.length}</h3>
-      <ul>
-        {users.map((user) => (
-          <li>
-            Name: {user.name} Email: {user.email}
-          </li>
-        ))}
-      </ul>
+    <div className="container">
+      {users.map((user) => (
+        <div className="card" key={user.login.uuid}>
+          <img src={user.picture.large} alt="user" />
+          <h3>
+            {user.name.first} {user.name.last}
+          </h3>
+          <p>{user.email}</p>
+          <p>{user.phone}</p>
+          <p>{user.location.country}</p>
+        </div>
+      ))}
     </div>
   );
 }
